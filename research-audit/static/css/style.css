@@ -699,3 +699,118 @@ body {
     padding-left: 12px;
     border-left: 2px solid #dee2e6;
 }
+
+/* 修正面板样式 */
+.corrected-panel {
+    width: 35%;
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    overflow-y: auto;
+}
+
+.corrected-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+.corrected-header h3 {
+    font-size: 16px;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.corrected-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.corrected-stats {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 12px;
+    padding: 10px;
+    background: var(--background);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+}
+
+.corrected-stats .stat-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.corrected-stats .stat-correct {
+    color: #28a745;
+}
+
+.corrected-stats .stat-incorrect {
+    color: #dc3545;
+}
+
+.corrected-stats .stat-partial {
+    color: #ffc107;
+}
+
+.md-editor {
+    flex: 1;
+    width: 100%;
+    min-height: 400px;
+    padding: 12px;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--background);
+    color: var(--text-primary);
+    resize: none;
+    display: none;
+}
+
+.md-editor.editing {
+    display: block;
+}
+
+.md-preview {
+    flex: 1;
+    min-height: 400px;
+    padding: 12px;
+    font-size: 13px;
+    line-height: 1.6;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    overflow-y: auto;
+    display: block;
+}
+
+.md-preview.hidden {
+    display: none;
+}
+
+.btn-success {
+    background: #28a745;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 200ms ease;
+    width: 100%;
+    margin-top: 8px;
+}
+
+.btn-success:hover {
+    background: #218838;
+}

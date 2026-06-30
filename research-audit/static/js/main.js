@@ -22,6 +22,7 @@ const statusMap = {
 
 // 当前选中的论点
 let currentClaimId = null;
+let report = null;
 
 // 初始化
 document.addEventListener('DOMContentLoaded', () => {
@@ -54,6 +55,9 @@ async function loadChapters() {
     try {
         const response = await fetch(`/api/chapters/${reportId}`);
         const data = await response.json();
+        
+        // 保存报告数据
+        report = data;
         
         const chapterTree = document.getElementById('chapterTree');
         chapterTree.innerHTML = '';
@@ -290,3 +294,144 @@ async function updateStatus(status) {
         console.error('更新状态失败:', error);
     }
 }
+
+// 修正并生成报告
+async function correctAndGenerate() {
+    const btn = document.getElementById('correctAndGenerateBtn');
+    btn.disabled = true;
+    btn.textContent = '🔄 正在修正...';
+    
+    try {
+        const response = await fetch(`/api/correct/${reportId}`, {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'}
+        });
+        
+        if (!response.ok) {
+            throw new Error('修正失败');
+        }
+        
+        const data = await response.json();
+        
+        // 显示统计
+        const statsDiv = document.getElementById('correctedStats');
+        statsDiv.innerHTML = `
+            <span class="stat-item stat-correct">✓ 正确: ${data.stats.correct}</span>
+            <span class="stat-item stat-incorrect">✗ 错误: ${data.stats.incorrect}</span>
+            <span class="stat-item stat-partial">? 存疑: ${data.stats.partial}</span>
+            <span class="stat-item">总计: ${data.stats.total} 个论点</span>
+        `;
+        
+        // 显示markdown内容
+        const mdEditor = document.getElementById('mdEditor');
+        const mdPreview = document.getElementById('mdPreview');
+        mdEditor.value = data.md_content;
+        mdEditor.classList.remove('editing');
+        mdPreview.classList.remove('hidden');
+        
+        // 显示修正面板
+        document.getElementById('correctedPanel').style.display = 'flex';
+        document.getElementById('sidebar').style.display = 'none';
+        document.getElementById('contentPanel').style.display = 'none';
+        
+        // 保存到报告
+        report.corrected_md = data.md_content;
+        
+        alert('修正完成！生成了修正后的报告。');
+        
+    } catch (error) {
+        console.error('修正失败:', error);
+        alert('修正失败: ' + error.message);
+    }
+    
+    btn.disabled = false;
+    btn.textContent = '✨ 修正并生成报告';
+}
+
+// 编辑markdown
+function editMd() {
+    const mdEditor = document.getElementById('mdEditor');
+    const mdPreview = document.getElementById('mdPreview');
+    const editBtn = document.getElementById('editMdBtn');
+    const saveBtn = document.getElementById('saveMdBtn');
+    
+    mdEditor.classList.add('editing');
+    mdPreview.classList.add('hidden');
+    editBtn.style.display = 'none';
+    saveBtn.style.display = 'inline-block';
+    mdEditor.focus();
+}
+
+// 保存markdown
+async function saveMd() {
+    const mdEditor = document.getElementById('mdEditor');
+    const editBtn = document.getElementById('editMdBtn');
+    const saveBtn = document.getElementById('saveMdBtn');
+    
+    try {
+        const response = await fetch(`/api/corrected-md/${reportId}`, {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                md_content: mdEditor.value
+            })
+        });
+        
+        if (response.ok) {
+            alert('保存成功！');
+        }
+        
+        mdEditor.classList.remove('editing');
+        document.getElementById('mdPreview').classList.remove('hidden');
+        editBtn.style.display = 'inline-block';
+        saveBtn.style.display = 'none';
+        
+    } catch (error) {
+        console.error('保存失败:', error);
+        alert('保存失败: ' + error.message);
+    }
+}
+
+// 导出markdown文件
+async function exportMd() {
+    try {
+        const response = await fetch(`/api/export-md/${reportId}`, {
+            method: 'GET'
+        });
+        
+        if (!response.ok) {
+            throw new Error('导出失败');
+        }
+        
+        const data = await response.json();
+        
+        // 创建下载链接
+        const blob = new Blob([data.content], {type: 'text/markdown;charset=utf-8'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = data.filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        
+    } catch (error) {
+        console.error('导出失败:', error);
+        alert('导出失败: ' + error.message);
+    }
+}
+
+// 关闭修正面板
+function closeCorrected() {
+    document.getElementById('correctedPanel').style.display = 'none';
+    document.getElementById('sidebar').style.display = 'flex';
+    document.getElementById('contentPanel').style.display = 'flex';
+}
+
+// 绑定事件
+document.getElementById('correctAndGenerateBtn').addEventListener('click', correctAndGenerate);
+document.getElementById('editMdBtn').addEventListener('click', editMd);
+document.getElementById('saveMdBtn').addEventListener('click', saveMd);
+document.getElementById('exportMdBtn').addEventListener('click', exportMd);
+document.getElementById('closeCorrectedBtn').addEventListener('click', closeCorrected);

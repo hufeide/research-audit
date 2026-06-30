@@ -27,8 +27,25 @@
             </div>
             <div class="sidebar-footer">
                 <button class="btn-primary" id="analyzeAllBtn">重新分析全部</button>
+                <button class="btn-success" id="correctAndGenerateBtn">✨ 修正并生成报告</button>
             </div>
         </aside>
+
+        <!-- 修正后的markdown编辑区域 -->
+        <div class="corrected-panel" id="correctedPanel" style="display: none;">
+            <div class="corrected-header">
+                <h3>📝 修正后的报告</h3>
+                <div class="corrected-actions">
+                    <button class="btn-secondary" id="editMdBtn">编辑</button>
+                    <button class="btn-secondary" id="saveMdBtn" style="display: none;">保存</button>
+                    <button class="btn-primary" id="exportMdBtn">📥 导出MD</button>
+                    <button class="btn-small" id="closeCorrectedBtn">×</button>
+                </div>
+            </div>
+            <div class="corrected-stats" id="correctedStats"></div>
+            <textarea class="md-editor" id="mdEditor" placeholder="修正后的markdown内容..."></textarea>
+            <div class="md-preview" id="mdPreview"></div>
+        </div>
 
         <!-- 右侧：内容区域 -->
         <main class="content-area">
@@ -88,6 +105,6 @@
         </main>
     </div>
 
-    <script src="/static/js/main.js?v=20250630f"></script>
+    <script src="/static/js/main.js?v=20250630h"></script>
 </body>
 </html>

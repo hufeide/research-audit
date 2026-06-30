@@ -942,6 +942,136 @@ def get_report_summary(report_id):
     
     return jsonify(summary)
 
+
+CORRECT_SYSTEM_PROMPT = """You are a professional research report writer. Based on the provided claim verification results, generate a correct research report.
+
+Requirements:
+- Do NOT use think/思考 content
+- Do NOT use "论点", "论据", "论证" format
+- Keep similar narrative style and format as original report
+- Use natural paragraphs, describe each topic directly
+- For content that needs correction, correct it directly without marking "修正说明"
+- Keep article logically coherent, do not over-expand
+- Evidence should be specific and source-supported
+- Generate pure markdown format article content"""
+
+
+@app.route('/api/correct/<report_id>', methods=['POST'])
+def correct_and_generate_md(report_id):
+    """修正错误和存疑的论点，生成正确的markdown文章"""
+    if report_id not in reports_store:
+        return jsonify({'error': 'Report not found'}), 404
+    
+    report = reports_store[report_id]
+    
+    # 收集需要修正的论点
+    chapters = report.get('chapters', [])
+    all_content = []
+    
+    for chapter in chapters:
+        content = chapter.get('content', '')
+        title = chapter.get('title', '')
+        verification = chapter.get('verification', {})
+        analysis = chapter.get('analysis', {})
+        claims_data = chapter.get('claims', {})
+        
+        verdict = verification.get('verdict') or analysis.get('verdict') or claims_data.get('verdict', 'unknown')
+        reason = verification.get('reason') or analysis.get('reason') or claims_data.get('reason', '')
+        conclusion = verification.get('conclusion') or analysis.get('conclusion') or claims_data.get('conclusion', '')
+        
+        all_content.append({
+            'title': title,
+            'content': content,
+            'verdict': verdict,
+            'reason': reason,
+            'conclusion': conclusion
+        })
+    
+    # 构建prompt - 提供原始内容而不是论点格式
+    prompt_text = "Original report content and verification results:\n\n"
+    for item in all_content:
+        prompt_text += f"## {item['title']}\n"
+        prompt_text += f"Content: {item['content']}\n"
+        if item['verdict'] == 'correct':
+            prompt_text += f"Verification: CORRECT - {item['conclusion']}\n"
+        elif item['verdict'] == 'incorrect':
+            prompt_text += f"Verification: INCORRECT - {item['reason']}\n"
+        elif item['verdict'] == 'partial':
+            prompt_text += f"Verification: NEEDS CLARIFICATION - {item['reason']}\n"
+        prompt_text += "\n"
+    
+    prompt_text += """
+Generate a corrected research report based on the above. 
+
+Requirements:
+1. Correct any incorrect content directly
+2. Keep original narrative style and format
+3. Do NOT add labels like "论点", "论据", "论证"
+4. Use natural paragraphs
+5. Only keep correct statements
+"""
+
+    print("\n=== Generating corrected markdown ===")
+    md_content = call_llm(prompt_text, system_prompt=CORRECT_SYSTEM_PROMPT, temperature=0.5)
+    
+    if not md_content:
+        md_content = "# Correction Failed\n\nUnable to generate corrected report."
+    
+    # 保存到报告中
+    report['corrected_md'] = md_content
+    
+    # 统计信息
+    correct = len([c for c in all_content if c['verdict'] == 'correct'])
+    incorrect = len([c for c in all_content if c['verdict'] == 'incorrect'])
+    partial = len([c for c in all_content if c['verdict'] == 'partial'])
+    
+    return jsonify({
+        'stats': {'correct': correct, 'incorrect': incorrect, 'partial': partial, 'total': len(chapters)},
+        'md_content': md_content,
+        'correct_claims': [c for c in all_content if c['verdict'] == 'correct'],
+        'incorrect_claims': [c for c in all_content if c['verdict'] == 'incorrect'],
+        'partial_claims': [c for c in all_content if c['verdict'] == 'partial']
+    })
+
+
+@app.route('/api/corrected-md/<report_id>', methods=['GET'])
+def get_corrected_md(report_id):
+    """获取修正后的markdown内容"""
+    if report_id not in reports_store:
+        return jsonify({'error': 'Report not found'}), 404
+    
+    report = reports_store[report_id]
+    return jsonify({'md_content': report.get('corrected_md', '')})
+
+
+@app.route('/api/corrected-md/<report_id>', methods=['POST'])
+def update_corrected_md(report_id):
+    """更新修正后的markdown内容"""
+    if report_id not in reports_store:
+        return jsonify({'error': 'Report not found'}), 404
+    
+    report = reports_store[report_id]
+    report['corrected_md'] = request.json.get('md_content', '')
+    return jsonify({'success': True})
+
+
+@app.route('/api/export-md/<report_id>', methods=['GET'])
+def export_md(report_id):
+    """导出markdown文件"""
+    if report_id not in reports_store:
+        return jsonify({'error': 'Report not found'}), 404
+    
+    report = reports_store[report_id]
+    md_content = report.get('corrected_md', '')
+    
+    if not md_content:
+        return jsonify({'error': 'No corrected content to export'}), 400
+    
+    filename = f"{report.get('title', 'report')}_corrected.md"
+    
+    return jsonify({'filename': filename, 'content': md_content})
+
+
 @app.route('/api/health', methods=['GET'])
 def health_check():
     """健康检查 - 测试大模型连接"""
