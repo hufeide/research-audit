@@ -717,10 +717,11 @@ def verify_claim_with_llm(claim, full_text):
     for i, r in enumerate(search_results[:3]):
         search_summary += f"\n[{i+1}] {r.get('title','')}: {r.get('snippet','')}"
     
-    if not search_summary:
-        search_summary = "（无搜索结果）"
-
-    system_prompt = """你是一个专业的研报事实核查专家。你的任务是验证研报中的论断是否被搜索到的资料支持。
+    has_search_results = bool(search_summary.strip())
+    
+    if has_search_results:
+        # 有搜索结果，基于搜索结果验证
+        system_prompt = """你是一个专业的研报事实核查专家。你的任务是验证研报中的论断是否被搜索到的资料支持。
 
 验证规则：
 1. 如果搜索结果支持论断中的数据/观点，标记为 "correct"
@@ -728,7 +729,7 @@ def verify_claim_with_llm(claim, full_text):
 3. 如果搜索结果部分支持但有差异，标记为 "partial"
 
 输出格式要求：
-请严格按照以下JSON格式输出：
+请严格按以下JSON格式输出：
 {
     "verdict": "correct/incorrect/partial",
     "reason": "判断原因的详细说明",
@@ -741,7 +742,7 @@ def verify_claim_with_llm(claim, full_text):
 - 只输出JSON对象，不要其他内容
 - verdict只能是 correct/incorrect/partial 三个值之一"""
 
-    prompt = f"""请验证以下研报论断是否正确：
+        prompt = f"""请验证以下研报论断是否正确：
 
 【需要验证的论断】
 {claim['text']}
@@ -750,8 +751,49 @@ def verify_claim_with_llm(claim, full_text):
 {search_summary}
 
 请判断该论断是否被搜索资料支持，并给出详细分析。"""
+    else:
+        # 无搜索结果，使用大模型自身知识验证
+        system_prompt = """你是一个专业的研报事实核查专家。您的任务是验证研报中的论断是否准确。
 
+由于当前搜索服务不可用，您需要基于自己的知识来验证论断的正确性。
+
+验证规则：
+1. 如果您确信该论断是准确的（与您知道的事实相符），标记为 "correct"
+2. 如果您确信该论断是不准确的（与您知道的事实不符），标记为 "incorrect"
+3. 如果您不确定或缺乏足够信息判断，标记为 "partial"
+
+重要：
+- 请诚实地基于您的知识进行判断
+- 如果论断中的数据/事实与您已知的事实不符，请标记为 incorrect
+- 即使没有外部搜索资料，也必须给出明确的判断结论
+
+输出格式要求：
+请严格按以下JSON格式输出：
+{
+    "verdict": "correct/incorrect/partial",
+    "reason": "判断原因的详细说明（基于您的事实知识）",
+    "supporting_evidence": ["支持该论断您知道的事实/数据"],
+    "contradicting_evidence": ["反驳该论断您知道的事实/数据"],
+    "conclusion": "验证结论的简要总结"
+}
+
+注意：
+- 只输出JSON对象，不要其他内容
+- verdict只能是 correct/incorrect/partial 三个值之一"""
+
+        prompt = f"""请基于您的知识验证以下研报论断是否正确：
+
+【需要验证的论断】
+{claim['text']}
+
+【论断所在原文上下文】
+{full_text[:1000]}
+
+请基于您的事实知识判断该论断的准确性，并给出详细分析。即使没有搜索资料，也必须给出明确的正确/错误判断。"""
+    
     result = call_llm(prompt=prompt, system_prompt=system_prompt, temperature=0.3)
+    
+    print(f"[verify] LLM返回: {result[:200] if result else 'None'}")
     
     if result:
         verification = parse_llm_json(result)
@@ -760,11 +802,12 @@ def verify_claim_with_llm(claim, full_text):
     
     return {
         'verdict': 'partial',
-        'reason': '无法确定',
+        'reason': '大模型判断（搜索不可用）',
         'supporting_evidence': [],
         'contradicting_evidence': [],
-        'conclusion': '需要人工审核'
+        'conclusion': '请人工核实数据准确性'
     }
+
 
 
 def generate_annotated_content(text, verified_results):

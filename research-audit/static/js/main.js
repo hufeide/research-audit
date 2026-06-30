@@ -129,7 +129,7 @@ async function selectChapter(claimId) {
         
         // 显示验证结果
         const claimsList = document.getElementById('claimsList');
-        const verification = data.verification || data.analysis || data.claims || {};
+        const verification = data.verification || data.analysis || data.claims || data.verification || {};
         const verdictResult = verification.verdict || data.verdict || 'partial';
         
         claimsList.innerHTML = `
