@@ -1,0 +1,168 @@
+ * Serving Flask app 'app'
+ * Debug mode: on
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.210:5000
+[33mPress CTRL+C to quit[0m
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 145-042-140
+127.0.0.1 - - [30/Jun/2026 15:18:37] "[33mGET /review/7fd9719d-6f41-47a5-840b-e9ccd788a124 HTTP/1.1[0m" 404 -
+127.0.0.1 - - [30/Jun/2026 15:19:35] "[33mGET /api/chapters/eaa612ed-0571-417a-b53e-8604b35fdfa7 HTTP/1.1[0m" 404 -
+127.0.0.1 - - [30/Jun/2026 15:19:41] "POST /api/upload HTTP/1.1" 200 -
+
+==================================================
+开始分析研报: 7c3b9c57-24c1-49e1-95f5-73a0de7cb567
+==================================================
+文本长度: 182 字符
+
+>>> 步骤1: 提取需要验证的论点...
+JSON解析失败: Expecting value: line 1 column 1 (char 0)
+提取到 5 个论点
+
+=== 步骤2: 搜索论据 ===
+  [1/5] 搜索: 2023年全球新能源汽车销量达到1400万辆，同比增长25%...
+Search error: SOCKSHTTPSConnectionPool(host='api.duckduckgo.com', port=443): Max retries exceeded with url: /?q=2023%E5%B9%B4%E5%85%A8%E7%90%83%E6%96%B0%E8%83%BD%E6%BA%90%E6%B1%BD%E8%BD%A6%E9%94%80%E9%87%8F%E8%BE%BE%E5%88%B01400%E4%B8%87%E8%BE%86%EF%BC%8C%E5%90%8C%E6%AF%94%E5%A2%9E%E9%95%BF25%25&format=json&no_html=1 (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1007)')))
+  [2/5] 搜索: 2023年销量达到950万辆，占全球总销量的67%以上...
+Search error: SOCKSHTTPSConnectionPool(host='api.duckduckgo.com', port=443): Max retries exceeded with url: /?q=2023%E5%B9%B4%E9%94%80%E9%87%8F%E8%BE%BE%E5%88%B0950%E4%B8%87%E8%BE%86%EF%BC%8C%E5%8D%A0%E5%85%A8%E7%90%83%E6%80%BB%E9%94%80%E9%87%8F%E7%9A%8467%25%E4%BB%A5%E4%B8%8A&format=json&no_html=1 (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1007)')))
+  [3/5] 搜索: 比亚迪2023年新能源汽车销量达到302万辆，成为全球最大新能源汽车制造商...
+Search error: SOCKSHTTPSConnectionPool(host='api.duckduckgo.com', port=443): Max retries exceeded with url: /?q=%E6%AF%94%E4%BA%9A%E8%BF%AA2023%E5%B9%B4%E6%96%B0%E8%83%BD%E6%BA%90%E6%B1%BD%E8%BD%A6%E9%94%80%E9%87%8F%E8%BE%BE%E5%88%B0302%E4%B8%87%E8%BE%86%EF%BC%8C%E6%88%90%E4%B8%BA%E5%85%A8%E7%90%83%E6%9C%80%E5%A4%A7%E6%96%B0%E8%83%BD%E6%BA%90%E6%B1%BD%E8%BD%A6%E5%88%B6%E9%80%A0%E5%95%86&format=json&no_html=1 (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1007)')))
+  [4/5] 搜索: 预计2025年全球新能源汽车销量将达到2500万辆...
+Search error: SOCKSHTTPSConnectionPool(host='api.duckduckgo.com', port=443): Max retries exceeded with url: /?q=%E9%A2%84%E8%AE%A12025%E5%B9%B4%E5%85%A8%E7%90%83%E6%96%B0%E8%83%BD%E6%BA%90%E6%B1%BD%E8%BD%A6%E9%94%80%E9%87%8F%E5%B0%86%E8%BE%BE%E5%88%B02500%E4%B8%87%E8%BE%86&format=json&no_html=1 (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1007)')))
+  [5/5] 搜索: 中国市场将继续保持领先优势...
+Search error: SOCKSHTTPSConnectionPool(host='api.duckduckgo.com', port=443): Max retries exceeded with url: /?q=%E4%B8%AD%E5%9B%BD%E5%B8%82%E5%9C%BA%E5%B0%86%E7%BB%A7%E7%BB%AD%E4%BF%9D%E6%8C%81%E9%A2%86%E5%85%88%E4%BC%98%E5%8A%BF&format=json&no_html=1 (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1007)')))
+
+=== 步骤3: 大模型比对验证 ===
+  验证: 2023年全球新能源汽车销量达到1400万辆，同比增长25%...
+JSON解析失败: Expecting value: line 1 column 1 (char 0)
+  验证: 2023年销量达到950万辆，占全球总销量的67%以上...
+JSON解析失败: Expecting value: line 1 column 1 (char 0)
+  验证: 比亚迪2023年新能源汽车销量达到302万辆，成为全球最大新能源汽车制造商...
+JSON解析失败: Expecting value: line 1 column 1 (char 0)
+  验证: 预计2025年全球新能源汽车销量将达到2500万辆...
+JSON解析失败: Expecting value: line 1 column 1 (char 0)
+  验证: 中国市场将继续保持领先优势...
+JSON解析失败: Expecting value: line 1 column 1 (char 0)
+
+=== 步骤4: 生成标注内容 ===
+
+==================================================
+分析完成! 共 5 个论点
+==================================================
+127.0.0.1 - - [30/Jun/2026 15:20:20] "POST /api/analyze/7c3b9c57-24c1-49e1-95f5-73a0de7cb567 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:20:23] "GET /api/chapter/7c3b9c57-24c1-49e1-95f5-73a0de7cb567/1 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:20:38] "GET /api/chapter/7c3b9c57-24c1-49e1-95f5-73a0de7cb567/1 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:20:54] "GET /review/7c3b9c57-24c1-49e1-95f5-73a0de7cb567 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:20:57] "GET /review/7c3b9c57-24c1-49e1-95f5-73a0de7cb567 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:20:59] "GET /review/7c3b9c57-24c1-49e1-95f5-73a0de7cb567 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:21:02] "GET /review/7c3b9c57-24c1-49e1-95f5-73a0de7cb567 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:21:04] "GET /review/7c3b9c57-24c1-49e1-95f5-73a0de7cb567 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:21:07] "GET /review/7c3b9c57-24c1-49e1-95f5-73a0de7cb567 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:21:34] "GET /static/js/main.js?v=20240630 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:23:11] "[33mGET /review/7fd9719d-6f41-47a5-840b-e9ccd788a124 HTTP/1.1[0m" 404 -
+127.0.0.1 - - [30/Jun/2026 15:23:30] "[33mGET /review/7fd9719d-6f41-47a5-840b-e9ccd788a124 HTTP/1.1[0m" 404 -
+127.0.0.1 - - [30/Jun/2026 15:23:34] "[33mGET /review/7fd9719d-6f41-47a5-840b-e9ccd788a124 HTTP/1.1[0m" 404 -
+127.0.0.1 - - [30/Jun/2026 15:23:34] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+127.0.0.1 - - [30/Jun/2026 15:23:39] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:23:39] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [30/Jun/2026 15:23:39] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:23:39] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:23:41] "[33mGET /review/7fd9719d-6f41-47a5-840b-e9ccd788a124 HTTP/1.1[0m" 404 -
+127.0.0.1 - - [30/Jun/2026 15:23:42] "[33mGET /review/7fd9719d-6f41-47a5-840b-e9ccd788a124 HTTP/1.1[0m" 404 -
+127.0.0.1 - - [30/Jun/2026 15:23:43] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:23:43] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:23:43] "[33mGET /review/7fd9719d-6f41-47a5-840b-e9ccd788a124 HTTP/1.1[0m" 404 -
+127.0.0.1 - - [30/Jun/2026 15:23:44] "[33mGET /review/7fd9719d-6f41-47a5-840b-e9ccd788a124 HTTP/1.1[0m" 404 -
+127.0.0.1 - - [30/Jun/2026 15:23:44] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:23:44] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:23:45] "POST /api/upload HTTP/1.1" 200 -
+
+==================================================
+开始分析研报: 0c6d5721-fd8e-4e55-95e0-76fbcae91bdc
+==================================================
+文本长度: 644 字符
+
+>>> 步骤1: 提取需要验证的论点...
+JSON解析失败: Expecting value: line 1 column 1 (char 0)
+提取到 7 个论点
+
+=== 步骤2: 搜索论据 ===
+  [1/7] 搜索: 人工智能概念诞生于1950年，由约翰·麦卡锡在达特茅斯会议上首次提出...
+Search error: SOCKSHTTPSConnectionPool(host='api.duckduckgo.com', port=443): Max retries exceeded with url: /?q=%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E6%A6%82%E5%BF%B5%E8%AF%9E%E7%94%9F%E4%BA%8E1950%E5%B9%B4%EF%BC%8C%E7%94%B1%E7%BA%A6%E7%BF%B0%C2%B7%E9%BA%A6%E5%8D%A1%E9%94%A1%E5%9C%A8%E8%BE%BE%E7%89%B9%E8%8C%85%E6%96%AF%E4%BC%9A%E8%AE%AE%E4%B8%8A%E9%A6%96%E6%AC%A1%E6%8F%90%E5%87%BA&format=json&no_html=1 (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1007)')))
+  [2/7] 搜索: 早期的专家系统如Deep Blue在1997年击败了国际象棋世界冠军卡斯帕罗夫，...
+Search error: SOCKSHTTPSConnectionPool(host='api.duckduckgo.com', port=443): Max retries exceeded with url: /?q=%E6%97%A9%E6%9C%9F%E7%9A%84%E4%B8%93%E5%AE%B6%E7%B3%BB%E7%BB%9F%E5%A6%82Deep%20Blue%E5%9C%A81997%E5%B9%B4%E5%87%BB%E8%B4%A5%E4%BA%86%E5%9B%BD%E9%99%85%E8%B1%A1%E6%A3%8B%E4%B8%96%E7%95%8C%E5%86%A0%E5%86%9B%E5%8D%A1%E6%96%AF%E5%B8%95%E7%BD%97%E5%A4%AB%EF%BC%8C%E6%A0%87%E5%BF%97%E7%9D%80AI%E9%A6%96%E6%AC%A1%E8%B6%85%E8%B6%8A%E4%BA%BA%E7%B1%BB%E6%99%BA%E5%8A%9B&format=json&no_html=1 (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1007)')))
+  [3/7] 搜索: OpenAI的GPT-3模型于2020年发布，拥有1750亿参数，引发了生成式A...
+Search error: SOCKSHTTPSConnectionPool(host='api.duckduckgo.com', port=443): Max retries exceeded with url: /?q=OpenAI%E7%9A%84GPT-3%E6%A8%A1%E5%9E%8B%E4%BA%8E2020%E5%B9%B4%E5%8F%91%E5%B8%83%EF%BC%8C%E6%8B%A5%E6%9C%891750%E4%BA%BF%E5%8F%82%E6%95%B0%EF%BC%8C%E5%BC%95%E5%8F%91%E4%BA%86%E7%94%9F%E6%88%90%E5%BC%8FAI%E7%9A%84%E9%9D%A9%E5%91%BD&format=json&no_html=1 (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1007)')))
+  [4/7] 搜索: 直到2015年百度才推出首个中文大模型...
+Search error: SOCKSHTTPSConnectionPool(host='api.duckduckgo.com', port=443): Max retries exceeded with url: /?q=%E7%9B%B4%E5%88%B02015%E5%B9%B4%E7%99%BE%E5%BA%A6%E6%89%8D%E6%8E%A8%E5%87%BA%E9%A6%96%E4%B8%AA%E4%B8%AD%E6%96%87%E5%A4%A7%E6%A8%A1%E5%9E%8B&format=json&no_html=1 (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1007)')))
+  [5/7] 搜索: 目前，AI技术已广泛应用于自动驾驶、医疗诊断和金融交易等领域...
+Search error: SOCKSHTTPSConnectionPool(host='api.duckduckgo.com', port=443): Max retries exceeded with url: /?q=%E7%9B%AE%E5%89%8D%EF%BC%8CAI%E6%8A%80%E6%9C%AF%E5%B7%B2%E5%B9%BF%E6%B3%9B%E5%BA%94%E7%94%A8%E4%BA%8E%E8%87%AA%E5%8A%A8%E9%A9%BE%E9%A9%B6%E3%80%81%E5%8C%BB%E7%96%97%E8%AF%8A%E6%96%AD%E5%92%8C%E9%87%91%E8%9E%8D%E4%BA%A4%E6%98%93%E7%AD%89%E9%A2%86%E5%9F%9F&format=json&no_html=1 (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1007)')))
+  [6/7] 搜索: 特斯拉的FSD系统完全依赖摄像头，不使用任何雷达或激光传感器...
+Search error: SOCKSHTTPSConnectionPool(host='api.duckduckgo.com', port=443): Max retries exceeded with url: /?q=%E7%89%B9%E6%96%AF%E6%8B%89%E7%9A%84FSD%E7%B3%BB%E7%BB%9F%E5%AE%8C%E5%85%A8%E4%BE%9D%E8%B5%96%E6%91%84%E5%83%8F%E5%A4%B4%EF%BC%8C%E4%B8%8D%E4%BD%BF%E7%94%A8%E4%BB%BB%E4%BD%95%E9%9B%B7%E8%BE%BE%E6%88%96%E6%BF%80%E5%85%89%E4%BC%A0%E6%84%9F%E5%99%A8&format=json&no_html=1 (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1007)')))
+  [7/7] 搜索: 图灵测试要求机器不仅能回答问题，还必须具备人类的情感和意识，这一标准至今仍未有A...
+Search error: SOCKSHTTPSConnectionPool(host='api.duckduckgo.com', port=443): Max retries exceeded with url: /?q=%E5%9B%BE%E7%81%B5%E6%B5%8B%E8%AF%95%E8%A6%81%E6%B1%82%E6%9C%BA%E5%99%A8%E4%B8%8D%E4%BB%85%E8%83%BD%E5%9B%9E%E7%AD%94%E9%97%AE%E9%A2%98%EF%BC%8C%E8%BF%98%E5%BF%85%E9%A1%BB%E5%85%B7%E5%A4%87%E4%BA%BA%E7%B1%BB%E7%9A%84%E6%83%85%E6%84%9F%E5%92%8C%E6%84%8F%E8%AF%86%EF%BC%8C%E8%BF%99%E4%B8%80%E6%A0%87%E5%87%86%E8%87%B3%E4%BB%8A%E4%BB%8D%E6%9C%AA%E6%9C%89AI%E7%B3%BB%E7%BB%9F%E9%80%9A%E8%BF%87&format=json&no_html=1 (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1007)')))
+
+=== 步骤3: 大模型比对验证 ===
+  验证: 人工智能概念诞生于1950年，由约翰·麦卡锡在达特茅斯会议上首次提出...
+127.0.0.1 - - [30/Jun/2026 15:24:22] "GET / HTTP/1.1" 200 -
+JSON解析失败: Expecting value: line 1 column 1 (char 0)
+  验证: 早期的专家系统如Deep Blue在1997年击败了国际象棋世界冠军卡斯帕罗夫，...
+JSON解析失败: Expecting value: line 1 column 1 (char 0)
+  验证: OpenAI的GPT-3模型于2020年发布，拥有1750亿参数，引发了生成式A...
+JSON解析失败: Expecting value: line 1 column 1 (char 0)
+  验证: 直到2015年百度才推出首个中文大模型...
+JSON解析失败: Expecting value: line 1 column 1 (char 0)
+  验证: 目前，AI技术已广泛应用于自动驾驶、医疗诊断和金融交易等领域...
+JSON解析失败: Expecting value: line 1 column 1 (char 0)
+  验证: 特斯拉的FSD系统完全依赖摄像头，不使用任何雷达或激光传感器...
+JSON解析失败: Expecting value: line 1 column 1 (char 0)
+  验证: 图灵测试要求机器不仅能回答问题，还必须具备人类的情感和意识，这一标准至今仍未有A...
+JSON解析失败: Expecting value: line 1 column 1 (char 0)
+
+=== 步骤4: 生成标注内容 ===
+
+==================================================
+分析完成! 共 7 个论点
+==================================================
+127.0.0.1 - - [30/Jun/2026 15:24:52] "POST /api/analyze/0c6d5721-fd8e-4e55-95e0-76fbcae91bdc HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:24:53] "GET /review/0c6d5721-fd8e-4e55-95e0-76fbcae91bdc HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:24:53] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [30/Jun/2026 15:24:53] "GET /static/js/main.js?v=20240630 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:24:53] "GET /review/0c6d5721-fd8e-4e55-95e0-76fbcae91bdc HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:24:54] "GET /api/chapters/0c6d5721-fd8e-4e55-95e0-76fbcae91bdc HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:26:04] "GET /review/0c6d5721-fd8e-4e55-95e0-76fbcae91bdc HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:26:06] "GET /api/chapter/0c6d5721-fd8e-4e55-95e0-76fbcae91bdc/1 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:26:18] "GET /api/chapter/0c6d5721-fd8e-4e55-95e0-76fbcae91bdc/2 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:26:20] "GET /api/chapter/0c6d5721-fd8e-4e55-95e0-76fbcae91bdc/3 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:26:20] "GET /api/chapter/0c6d5721-fd8e-4e55-95e0-76fbcae91bdc/4 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:26:22] "GET /api/chapter/0c6d5721-fd8e-4e55-95e0-76fbcae91bdc/5 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:26:22] "GET /api/chapter/0c6d5721-fd8e-4e55-95e0-76fbcae91bdc/6 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:26:45] "GET /review/0c6d5721-fd8e-4e55-95e0-76fbcae91bdc HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:26:51] "GET /api/chapter/0c6d5721-fd8e-4e55-95e0-76fbcae91bdc/2 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:26:53] "GET /api/chapter/0c6d5721-fd8e-4e55-95e0-76fbcae91bdc/1 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:26:54] "GET /api/chapter/0c6d5721-fd8e-4e55-95e0-76fbcae91bdc/3 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:26:54] "GET /api/chapter/0c6d5721-fd8e-4e55-95e0-76fbcae91bdc/4 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:26:55] "GET /api/chapter/0c6d5721-fd8e-4e55-95e0-76fbcae91bdc/5 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:26:57] "GET /api/chapter/0c6d5721-fd8e-4e55-95e0-76fbcae91bdc/7 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:26:58] "GET /static/js/main.js?v=20240630 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:27:16] "GET /review/0c6d5721-fd8e-4e55-95e0-76fbcae91bdc HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:27:19] "GET /review/0c6d5721-fd8e-4e55-95e0-76fbcae91bdc HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:27:20] "GET /static/css/style.css HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:27:20] "GET /static/js/main.js?v=20240630 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:27:20] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+127.0.0.1 - - [30/Jun/2026 15:27:20] "GET /api/chapters/0c6d5721-fd8e-4e55-95e0-76fbcae91bdc HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:27:21] "GET /api/chapter/0c6d5721-fd8e-4e55-95e0-76fbcae91bdc/1 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:27:23] "GET /api/chapter/0c6d5721-fd8e-4e55-95e0-76fbcae91bdc/2 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:27:24] "GET /api/chapter/0c6d5721-fd8e-4e55-95e0-76fbcae91bdc/3 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:27:26] "GET /api/chapter/0c6d5721-fd8e-4e55-95e0-76fbcae91bdc/4 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:27:27] "GET /api/chapter/0c6d5721-fd8e-4e55-95e0-76fbcae91bdc/3 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:28:04] "GET /api/chapter/7c3b9c57-24c1-49e1-95f5-73a0de7cb567/1 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:28:15] "GET /api/chapter/7c3b9c57-24c1-49e1-95f5-73a0de7cb567/1 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:28:57] "GET /review/0c6d5721-fd8e-4e55-95e0-76fbcae91bdc HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:29:01] "GET /review/0c6d5721-fd8e-4e55-95e0-76fbcae91bdc HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:29:01] "GET /static/css/style.css HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:29:01] "GET /static/js/main.js?v=20240630b HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:29:01] "GET /api/chapters/0c6d5721-fd8e-4e55-95e0-76fbcae91bdc HTTP/1.1" 200 -
+127.0.0.1 - - [30/Jun/2026 15:29:01] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+127.0.0.1 - - [30/Jun/2026 15:29:02] "GET /api/chapter/0c6d5721-fd8e-4e55-95e0-76fbcae91bdc/1 HTTP/1.1" 200 -

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>研报审核系统</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="upload-container">
+        <div class="upload-card">
+            <h1>📄 研报审核系统</h1>
+            <p class="subtitle">上传您的研报，系统将自动分析章节、验证观点并提供审阅建议</p>
+            
+            <div class="upload-zone" id="dropZone">
+                <div class="upload-icon">📁</div>
+                <p>拖拽文件到这里，或点击选择文件</p>
+                <p class="hint">支持 .docx 和 .txt 格式</p>
+                <input type="file" id="fileInput" accept=".docx,.txt" style="display: none;">
+            </div>
+            
+            <div class="divider">
+                <span>或者</span>
+            </div>
+            
+            <div class="text-input-section">
+                <input type="text" id="reportTitle" placeholder="输入研报标题（可选）" class="title-input">
+                <textarea id="textInput" placeholder="直接粘贴研报内容..." rows="10"></textarea>
+            </div>
+            
+            <button id="analyzeBtn" class="btn-primary">
+                <span class="btn-text">开始审核</span>
+                <span class="btn-loading" style="display: none;">分析中...</span>
+            </button>
+            
+            <div class="error-message" id="errorMsg" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script>
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        const textInput = document.getElementById('textInput');
+        const reportTitle = document.getElementById('reportTitle');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        const errorMsg = document.getElementById('errorMsg');
+
+        // 点击选择文件
+        dropZone.addEventListener('click', () => fileInput.click());
+
+        // 拖拽事件
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('drag-over');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('drag-over');
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('drag-over');
+            if (e.dataTransfer.files.length) {
+                fileInput.files = e.dataTransfer.files;
+                dropZone.querySelector('p').textContent = `已选择: ${e.dataTransfer.files[0].name}`;
+            }
+        });
+
+        // 文件选择
+        fileInput.addEventListener('change', () => {
+            if (fileInput.files.length) {
+                dropZone.querySelector('p').textContent = `已选择: ${fileInput.files[0].name}`;
+            }
+        });
+
+        // 分析按钮
+        analyzeBtn.addEventListener('click', async () => {
+            errorMsg.style.display = 'none';
+            
+            const hasFile = fileInput.files.length > 0;
+            const hasText = textInput.value.trim().length > 0;
+            
+            if (!hasFile && !hasText) {
+                showError('请上传文件或输入文本内容');
+                return;
+            }
+
+            setLoading(true);
+
+            try {
+                let response;
+                
+                if (hasFile) {
+                    const formData = new FormData();
+                    formData.append('file', fileInput.files[0]);
+                    if (reportTitle.value) {
+                        formData.append('title', reportTitle.value);
+                    }
+                    
+                    response = await fetch('/api/upload', {
+                        method: 'POST',
+                        body: formData
+                    });
+                } else {
+                    response = await fetch('/api/upload', {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({
+                            text: textInput.value,
+                            title: reportTitle.value || '未命名研报'
+                        })
+                    });
+                }
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.error || '上传失败');
+                }
+
+                const result = await response.json();
+                
+                // 开始分析
+                const analyzeResponse = await fetch(`/api/analyze/${result.report_id}`, {
+                    method: 'POST'
+                });
+                
+                if (!analyzeResponse.ok) {
+                    throw new Error('分析失败');
+                }
+
+                // 跳转到审阅页面
+                window.location.href = `/review/${result.report_id}`;
+                
+            } catch (error) {
+                showError(error.message);
+            } finally {
+                setLoading(false);
+            }
+        });
+
+        function showError(message) {
+            errorMsg.textContent = message;
+            errorMsg.style.display = 'block';
+        }
+
+        function setLoading(loading) {
+            analyzeBtn.disabled = loading;
+            analyzeBtn.querySelector('.btn-text').style.display = loading ? 'none' : 'inline';
+            analyzeBtn.querySelector('.btn-loading').style.display = loading ? 'inline' : 'none';
+        }
+    </script>
+</body>
+</html>
